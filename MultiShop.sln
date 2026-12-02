@@ -1,13 +1,17 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37216.2 d17.14
+VisualStudioVersion = 17.14.37216.2
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services", "Services", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Catalog", "Catalog", "{70CC4280-ABC2-4097-9F10-6B88C3123B44}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiShop.Catalog", "Services\Catalog\MultiShop.Catalog\MultiShop.Catalog.csproj", "{468CE850-ED3F-4117-817E-C1C463C85F10}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Discount", "Discount", "{F9B6B808-F5E5-48C9-8784-18CB9DF650F1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiShop.Discount", "Services\Discount\MultiShop.Discount\MultiShop.Discount.csproj", "{711F3DAF-48D8-476C-BE13-ACA798A22EF6}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -19,6 +23,10 @@ Global
 		{468CE850-ED3F-4117-817E-C1C463C85F10}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{468CE850-ED3F-4117-817E-C1C463C85F10}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{468CE850-ED3F-4117-817E-C1C463C85F10}.Release|Any CPU.Build.0 = Release|Any CPU
+		{711F3DAF-48D8-476C-BE13-ACA798A22EF6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{711F3DAF-48D8-476C-BE13-ACA798A22EF6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{711F3DAF-48D8-476C-BE13-ACA798A22EF6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{711F3DAF-48D8-476C-BE13-ACA798A22EF6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -26,6 +34,8 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{70CC4280-ABC2-4097-9F10-6B88C3123B44} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{468CE850-ED3F-4117-817E-C1C463C85F10} = {70CC4280-ABC2-4097-9F10-6B88C3123B44}
+		{F9B6B808-F5E5-48C9-8784-18CB9DF650F1} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{711F3DAF-48D8-476C-BE13-ACA798A22EF6} = {F9B6B808-F5E5-48C9-8784-18CB9DF650F1}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {A40187DC-A5A6-4541-9359-51F1D8C08337}
