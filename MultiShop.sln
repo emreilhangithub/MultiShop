@@ -45,6 +45,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiShop.Cargo.DtoLayer", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiShop.Cargo.WebApi", "Services\Cargo\MultiShop.Cargo.WebApi\MultiShop.Cargo.WebApi.csproj", "{EC9CB283-3320-4E04-8CB8-2D7F9FE4EAC8}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Basket", "Basket", "{6ED3CE1D-B6EF-4B6D-93B6-1327F8047EF9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiShop.Basket", "Services\Basket\MultiShop.Basket\MultiShop.Basket.csproj", "{55F2AA1F-CDE1-4D33-8ADE-2C16ED7FB3C3}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -99,6 +103,10 @@ Global
 		{EC9CB283-3320-4E04-8CB8-2D7F9FE4EAC8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EC9CB283-3320-4E04-8CB8-2D7F9FE4EAC8}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EC9CB283-3320-4E04-8CB8-2D7F9FE4EAC8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{55F2AA1F-CDE1-4D33-8ADE-2C16ED7FB3C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{55F2AA1F-CDE1-4D33-8ADE-2C16ED7FB3C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{55F2AA1F-CDE1-4D33-8ADE-2C16ED7FB3C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{55F2AA1F-CDE1-4D33-8ADE-2C16ED7FB3C3}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -123,6 +131,8 @@ Global
 		{3DE44CC8-6376-45CF-9FC2-B2DD8BAD8668} = {83628581-A1C3-492B-B468-513801EFF47A}
 		{C725BCCE-EACD-4944-8750-3FFC76DFA84F} = {83628581-A1C3-492B-B468-513801EFF47A}
 		{EC9CB283-3320-4E04-8CB8-2D7F9FE4EAC8} = {83628581-A1C3-492B-B468-513801EFF47A}
+		{6ED3CE1D-B6EF-4B6D-93B6-1327F8047EF9} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{55F2AA1F-CDE1-4D33-8ADE-2C16ED7FB3C3} = {6ED3CE1D-B6EF-4B6D-93B6-1327F8047EF9}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {A40187DC-A5A6-4541-9359-51F1D8C08337}
