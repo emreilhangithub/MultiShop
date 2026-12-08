@@ -173,15 +173,21 @@ Yerel geliştirme ortamında Redis ve SQL Server, Docker container’ları üzer
 
 Redis ve MSSQL container’ları Portainer üzerinden oluşturulup yönetilir. Servislerin beklenen adresleri Redis için `localhost:6379`, Identity SQL Server için `localhost:1433`, Cargo SQL Server için `localhost:1441` ve Order SQL Server için `localhost:1440` şeklindedir. SQL Server container’larının `1433` portu host tarafında farklı portlara yayınlanır.
 
-Proje dizininde Dockerfile veya Compose manifesti bulunmadığından uygulama container’larını ya da bağımlılık container’larını başlatan bir `docker compose up` yapılandırması sağlanmamıştır. Container’ların Docker’da çalışır durumda olması tek başına veri tabanı şemalarının oluşturulduğunu garanti etmez; ilgili servislerin bağlantı ve migration ayarları da hazır olmalıdır. Catalog’un `localhost:27017` adresinde beklediği MongoDB, mevcut container listesinde yer almamaktadır ve ayrıca çalıştırılmalıdır.
+Uygulamaların ve veri tabanı bağımlılıklarının Docker Compose ile başlatılması henüz yapılandırılmamıştır. Yerel geliştirme ortamında Redis ve MSSQL container’ları Portainer üzerinden oluşturulup yönetilir. Container’ların çalışıyor olması tek başına veri tabanı şemalarının oluşturulduğu anlamına gelmez; servis bağlantıları ve migration ayarları da hazır olmalıdır. Catalog’un `localhost:27017` adresinde beklediği MongoDB mevcut container listesinde yer almadığı için ayrıca çalıştırılmalıdır.
 
 ## 8. Authentication ve JWT 🔐
 
 IdentityServer, IdentityServer4 ve ASP.NET Core Identity üzerine kuruludur. `Config.cs`; Catalog, Discount, Order, Cargo, Basket ve IdentityServer yerel API’si için API kaynakları ve kapsamlar tanımlar. Ayrıca client credentials veya resource owner password grant türlerini kullanan visitor, manager ve admin istemcileri yapılandırır.
 
-Catalog, Basket, Cargo, Discount ve Order projeleri appsettings dosyalarındaki `IdentityServerUrl` (`http://localhost:5001`) üzerinden JWT Bearer doğrulaması yapar ve authentication/authorization middleware’lerini etkinleştirir. Bazı controller’larda `[Authorize]` vardır; Basket tüm controller istekleri için giriş yapmış kullanıcı politikası uygular. Catalog kategori/ürün, Cargo, Discount ve Order CRUD controller’ları yetkilendirme gerektirir. Mevcut kaynakta Catalog ürün detayı ve görsel controller’larında `[Authorize]` yoktur. Kullanıcı kaydı `POST /api/Registers` üzerinden yapılır ve bu endpoint IdentityServer yerel API politikasıyla korunur.
+Catalog, Basket, Cargo, Discount ve Order API’leri appsettings dosyalarındaki `IdentityServerUrl` (`http://localhost:5001`) üzerinden JWT Bearer doğrulaması yapar.
 
-`MultiShop.WebUI`, giriş yapan kullanıcılar için cookie tabanlı oturum yönetimi kullanır ve API çağrılarına JWT Bearer token ekleyen `ResourceOwnerPasswordTokenHandler` ile `ClientCredentialTokenHandler` delegating handler’larını yapılandırır. Kullanıcıya bağlı çağrılarda kullanıcı token’ı, katalog gibi çağrılarda client credentials token’ı kullanılır. İstemci ve servis adresleri WebUI ayarlarından okunur. Grant ayarları ve sabit geliştirme sırları üretime hazır bir gizli bilgi yönetimi çözümü değildir; gizli değerleri üretim yapılandırmalarına veya dokümantasyona kopyalamayın.
+- Catalog’un `Categories` ve `Products` controller’ları `[Authorize]` ile korunur. `ProductDetails` ve `ProductImages` controller’larında `[Authorize]` olmadığı için bu endpoint’ler mevcut yapılandırmada anonim erişime açıktır.
+- Basket, controller’lara global olarak uygulanan giriş yapmış kullanıcı politikası kullanır.
+- Cargo, Discount ve Order API controller’ları `[Authorize]` ile korunur.
+- `POST /api/Registers`, IdentityServer’ın `LocalApi.PolicyName` politikasıyla korunur.
+
+
+WebUI, API çağrılarına JWT Bearer token ekleyen `ResourceOwnerPasswordTokenHandler` ile `ClientCredentialTokenHandler` delegating handler’larını kullanır. Kullanıcıya bağlı çağrılarda kullanıcı token’ı, katalog gibi çağrılarda client credentials token’ı gönderilir. İstemci ve servis adresleri WebUI ayarlarından okunur. Grant ayarları ve sabit geliştirme sırları üretime hazır bir gizli bilgi yönetimi çözümü değildir; gizli değerleri üretim yapılandırmalarına veya dokümantasyona kopyalamayın.
 
 ## 9. Projenin Kurulum ve Çalıştırma Adımları
 
