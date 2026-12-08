@@ -1,56 +1,112 @@
 # MultiShop Mikroservis Projesi 🛍️
 
-MultiShop, çevrimiçi mağaza işlevlerini ayrı ASP.NET Core uygulama ve API projelerine ayıran bir .NET 6 çözümüdür. Proje dizininde sunucu tarafında çalışan bir MVC arayüzü, IdentityServer4 kimlik sunucusu ve katalog, indirim, sepet, sipariş ve kargo işlevleri için API’ler bulunur.
-
-MultiShop servisleri yerel geliştirme ortamında Docker container’larında çalışan veri tabanı servislerine bağlanır. Redis, Identity, Cargo ve Order için kullanılan container adları ve port eşlemeleri aşağıdaki Docker bölümünde verilmiştir. Catalog servisi ayrıca MongoDB gerektirir.
+MultiShop, .NET 6 üzerinde çalışan mikroservis tabanlı bir e-ticaret projesidir. Projede ASP.NET Core MVC tabanlı müşteri arayüzü, ASP.NET Core Web API ile geliştirilen katalog, indirim, sepet, sipariş ve kargo servisleri ile IdentityServer kimlik sunucusu bulunur.
 
 ## 1. Proje Hakkında
 
-Çözüm, mağaza işlevlerini ayrı ASP.NET Core projelerine böler. Katalog verileri MongoDB’de, sepet verileri Redis’te tutulur. Sipariş, kargo, indirim ve kimlik projelerinde SQL Server ile ilgili yapılandırma ve kalıcılık kodları bulunur. `MultiShop.WebUI`, ana sayfa ve gizlilik sayfası içeren bir MVC uygulamasıdır.
+Çözüm, mağaza işlevlerini ayrı ASP.NET Core projelerine böler. Katalog verileri MongoDB’de, sepet verileri Redis’te tutulur. Sipariş, kargo, indirim ve kimlik projelerinde SQL Server ile ilgili yapılandırma ve kalıcılık kodları bulunur. `MultiShop.WebUI`, mikroservis API’leriyle HTTP üzerinden haberleşen MVC tabanlı müşteri arayüzüdür. Ürün listeleme ve detayları, sepet ve ödeme akışı, kullanıcı hesabı, sipariş/kargo takibi, mesaj kutusu ve admin ekranları sunar.
 
-Kaynak kodda API Gateway, mesaj aracısı, ortak bir dağıtım manifesti veya arayüz ile servislerin entegrasyonunu sağlayan kod bulunmamaktadır. Bu nedenle uygulamalar ayrı ayrı yapılandırılıp çalıştırılır.
+### Proje Görselleri 🖼️
+
+`MultiShop.WebUI` içinde ana sayfa, ürün listesi, ürün detayları, sepet ve iletişim ekranları bulunur. Ana sayfada görsel slider, kategoriler, öne çıkan ürünler ve kampanyalar gösterilir. Ürün listesinde fiyat, renk ve beden filtreleri ile sayfalama; ürün detayında ürün görselleri, özellikler ve yorumlar yer alır. Sepette ürün miktarları, kupon alanı ve sipariş özeti; iletişim sayfasında ise iletişim formu ve iletişim bilgileri bulunur. Bu ekranlardaki ortak bölümler (ör. menü, alt bilgi ve ürün kartları) View Component’ler ile tekrar kullanılabilir şekilde hazırlanmıştır.
+
+```text
+Müşteri arayüzü
+├── Mağaza: ana sayfa, ürün listesi ve ürün detayları
+├── Alışveriş: sepet, indirim kuponu ve ödeme adımı
+├── Hesap: kayıt, giriş, profil ve sipariş/kargo takibi
+└── Yönetim: katalog, kampanya, yorum ve kullanıcı işlemleri
+```
+
+<details open>
+<summary>🖥️ Müşteri Arayüzü</summary>
+
+| **Ana Sayfa** | **Ürün Listesi** |
+|---|---|
+| <img src="Frontends/MultiShop.WebUI/wwwroot/images/project/DefaultUI/Home.png" width="480" alt="MultiShop ana sayfası"> | <img src="Frontends/MultiShop.WebUI/wwwroot/images/project/DefaultUI/ProductList.png" width="480" alt="Ürün listesi ve filtreler"> |
+
+| **Ürün Detayı** | **Sepet** |
+|---|---|
+| <img src="Frontends/MultiShop.WebUI/wwwroot/images/project/DefaultUI/ProductDetail.png" width="480" alt="Ürün detay sayfası"> | <img src="Frontends/MultiShop.WebUI/wwwroot/images/project/DefaultUI/ShoppingCart.png" width="480" alt="Alışveriş sepeti ve sipariş özeti"> |
+
+<p align="center"><strong>İletişim</strong><br><img src="Frontends/MultiShop.WebUI/wwwroot/images/project/DefaultUI/Contact.png" width="720" alt="İletişim formu ve harita"></p>
+
+</details>
 
 ## 2. Kullanılan Teknolojiler
 
-- **C# / .NET 6 / ASP.NET Core** — Web API’ler, MVC arayüzü ve servislerin çalıştırılması.
-- **IdentityServer4 ve ASP.NET Core Identity** — OAuth 2.0/OpenID Connect kimlik sağlayıcısı ve kullanıcı yönetimi.
-- **JWT Bearer Authentication** — Kimlik sunucusuna bağlı API’lerde token doğrulama.
-- **MongoDB.Driver / MongoDB.Bson** — Katalog verilerinin saklanması.
-- **StackExchange.Redis** — Sepet verilerinin saklanması.
-- **Entity Framework Core 6 ve SQL Server sağlayıcısı** — Sipariş, kargo, indirim ve kimlik projelerinde ilişkisel veri erişimi.
-- **Dapper** — İndirim projesinde paket olarak kullanılır; mevcut `DapperContext` sınıfı ayrıca EF Core `DbContext` sınıfından türemekte ve SQL Server yapılandırmaktadır.
-- **MediatR** — Sipariş uygulamasında komut/sorgu işlemleri.
-- **AutoMapper** — Katalog nesneleri arasında eşleme.
-- **Swashbuckle / Swagger** — API projelerinde API dokümantasyonu.
-- **Serilog** — IdentityServer’da konsol loglaması.
-- **Razor / ASP.NET Core MVC** — Web arayüzü ve IdentityServer sayfaları.
+### Dil ve Platform
+
+- **C#** — Servis ve uygulamaların geliştirildiği programlama dili.
+- **.NET 6** — Çözümdeki projelerin hedef çalışma platformu.
+
+### Web Uygulamaları
+
+- **ASP.NET Core Web API** — Katalog, sepet, indirim, sipariş ve kargo servisleri.
+- **ASP.NET Core MVC** — Müşteri arayüzü ve admin sayfaları.
+
+### Kimlik Doğrulama
+
+- **IdentityServer4 / ASP.NET Core Identity** — Kimlik doğrulama, kullanıcı yönetimi ve token üretimi.
+- **JWT Bearer Authentication** — API isteklerinde access token doğrulama.
+
+### Veri Tabanları ve Veri Erişimi
+
+- **Microsoft SQL Server (MSSQL)** — IdentityServer, Cargo, Discount ve Order servislerinin ilişkisel veri tabanı.
+- **Entity Framework Core** — IdentityServer, Cargo ve Order servislerinde SQL Server veri erişimi. Discount projesinde de EF Core context’i ve migration dosyaları bulunur.
+- **Dapper** — Discount servisinin kupon CRUD işlemlerinde SQL sorgularını MSSQL veri tabanında çalıştırır.
+- **MongoDB** — Catalog servisi, `MultiShopCatalogDb` veri tabanında kategorileri, ürünleri, ürün detaylarını ve ürün görsellerini ayrı koleksiyonlarda saklar.
+- **Redis** — Basket servisi, kullanıcı sepetini `UserId` anahtarıyla JSON olarak saklar; sepeti okuma, güncelleme ve silme işlemlerinde Redis’i kullanır.
+
+### Mesaj ve İşleme Kalıpları
+
+- **CQRS** — Order servisinde veri değiştiren komutlar ile veri okuyan sorgular ayrı handler’larda tanımlanmıştır.
+- **MediatR** — Order servisindeki Ordering komut ve sorgularını ilgili handler’lara yönlendirir.
+
+### Geliştirme Araçları
+
+- **Docker** — Redis ve MSSQL veri tabanlarının container’larda çalıştırılması.
+- **Portainer** — Yerel geliştirme container’larını oluşturma ve yönetme arayüzü.
+- **Swagger** — Web API’leri belgelemek ve endpoint’leri görüntülemek için.
+- **AutoMapper** — Catalog servisinde nesne eşleme.
+- **Serilog** — IdentityServer konsol loglaması.
 
 Çözümdeki tüm projeler `net6.0` hedef çatısını kullanır. Paket sürümleri ilgili `.csproj` dosyalarında belirtilmiştir.
+
+### Mimari Yaklaşımlar
+
+- **N-Tier Architecture:** Cargo servisi Web API, Business, Data Access, Entity ve DTO katmanlarına ayrılmıştır.
+- **Onion Architecture:** Order servisi Domain, Application, Infrastructure ve Presentation projelerine ayrılmıştır.
 
 ## 3. Mikroservis Mimarisi
 
 ```text
-Tarayıcı
-  ├── MultiShop.WebUI (ASP.NET Core MVC)
+Kimlik ve erişim sağlayıcısı
   └── IdentityServer (IdentityServer4 / ASP.NET Core Identity)
-          └── Tanımlı API kaynakları ve kapsamlar için token üretir
+       ├── Kullanıcı kimlik doğrulaması yapar ve access token üretir
+       ├── API kaynaklarını ve erişim kapsamlarını tanımlar
+       └── SQL Server / EF Core (Docker)
 
-API'ler
+Müşteri arayüzü
+  └── Tarayıcı → MultiShop.WebUI (ASP.NET Core MVC)
+                   └── HTTP üzerinden mikroservis API'lerini çağırır
+
+Mikroservis API'leri (IdentityServer token'larını doğrular)
   ├── Catalog  ── MongoDB
-  ├── Basket   ── Redis
-  ├── Discount ── SQL Server yapılandırması
-  ├── Order    ── SQL Server / EF Core
-  └── Cargo    ── SQL Server / EF Core
+  ├── Basket   ── Redis (Docker)
+  ├── Discount ── SQL Server
+  ├── Order    ── SQL Server / EF Core (Docker)
+  └── Cargo    ── SQL Server / EF Core (Docker)
 ```
 
-Şema, kodda görülen kimlik doğrulama ve veri saklama ilişkilerini gösterir; zorunlu bir ağ topolojisi tanımlamaz. Proje dizininde orkestrasyon veya gateway yapılandırması yoktur. Catalog, Basket, Order, Cargo ve Discount projelerinin appsettings dosyalarında `IdentityServerUrl`, `http://localhost:5001` olarak ayarlanmıştır; bu API’ler JWT Bearer doğrulamasında IdentityServer’ı otorite olarak kullanır. API kaynakları ve kapsamlar `IdentityServer/MultiShop.IdentityServer/Config.cs` içinde tanımlanmıştır.
+Şema, servislerin kimlik doğrulama ve veri saklama ilişkilerini özetler. Catalog, Basket, Order, Cargo ve Discount projelerinin appsettings dosyalarında `IdentityServerUrl`, `http://localhost:5001` olarak ayarlanmıştır; API’ler JWT Bearer token’larını bu IdentityServer adresine göre doğrular. API kaynakları ve erişim kapsamları `IdentityServer/MultiShop.IdentityServer/Config.cs` içinde tanımlanmıştır.
 
 ## 4. Proje ve Klasör Yapısı
 
 ```text
 MultiShop.sln
 ├── Frontends/
-│   └── MultiShop.WebUI/                    # MVC web arayüzü ve görünümler
+│   └── MultiShop.WebUI/                    # MVC müşteri arayüzü ve görünümler
 ├── IdentityServer/
 │   └── MultiShop.IdentityServer/           # IdentityServer4, Identity UI, kayıt API'si
 └── Services/
@@ -76,7 +132,7 @@ Her çalıştırılabilir projede kendi `Program.cs`, `appsettings*.json` ve `Pr
 
 | Proje | Görev | Başlıca veri alanları |
 |---|---|---|
-| `MultiShop.WebUI` | Ana sayfa ve gizlilik görünümü içeren ASP.NET Core MVC arayüzü. | Bu projede veri tabanı yapılandırması yoktur. |
+| `MultiShop.WebUI` | ASP.NET Core MVC tabanlı müşteri arayüzü; katalog, ürün detayları, sepet, ödeme, iletişim, kullanıcı ve admin ekranları. | Verileri ilgili mikroservis API’lerinden HTTP istemcileriyle alır. |
 | `MultiShop.IdentityServer` | Kullanıcı kimliği, giriş/onay arayüzü, token üretimi, istemci/API kaynak yapılandırması ve kullanıcı kayıt endpoint’i. | ASP.NET Core Identity ve SQL Server yapılandırması. |
 | `MultiShop.Catalog` | Kategoriler, ürünler, ürün detayları ve ürün görselleri. | MongoDB koleksiyonları. |
 | `MultiShop.Basket` | Giriş yapmış kullanıcının sepetini okuma, kaydetme ve silme. | Redis. |
@@ -107,15 +163,15 @@ Bağlantı ayarları projeler arasında aynı biçimde yönetilmemektedir: Cargo
 
 Yerel geliştirme ortamında Redis ve SQL Server, Docker container’ları üzerinden sağlanır. Uygulamalar bu servislerin host üzerindeki yayınlanmış portlarına bağlanır. Aşağıdaki container adları ve portlar geliştirme ortamındaki yapılandırmayı gösterir:
 
-| Container | İmaj | Host → container portu | Kullanan servis |
-|---|---|---:|---|
-| `BasketDb` | `redis:latest` | `6379:6379` | Basket |
-| `IdentityDb` | `mcr.microsoft.com/mssql/server:2019-latest` | `1433:1433` | IdentityServer |
-| `CargoDb` | `mcr.microsoft.com/mssql/server:2019-latest` | `1441:1433` | Cargo |
-| `OrderDb` | `mcr.microsoft.com/mssql/server:2019-latest` | `1440:1433` | Order |
-| `portainer` | `portainer/portainer-ce` | `9000:9000`, `8000:8000` | Container yönetim arayüzü |
+| Container | Host → container portu | Kullanan servis |
+|---|---:|---|
+| `BasketDb` | `6379:6379` | Basket |
+| `IdentityDb` | `1433:1433` | IdentityServer |
+| `CargoDb` | `1441:1433` | Cargo |
+| `OrderDb` | `1440:1433` | Order |
+| `portainer` | `9000:9000`, `8000:8000` | Container yönetim arayüzü |
 
-Container’lar Docker Desktop veya Portainer üzerinden yönetilebilir. Servislerin beklenen adresleri Redis için `localhost:6379`, Identity SQL Server için `localhost:1433`, Cargo SQL Server için `localhost:1441` ve Order SQL Server için `localhost:1440` şeklindedir. SQL Server container’larının `1433` portu host tarafında farklı portlara yayınlanır.
+Redis ve MSSQL container’ları Portainer üzerinden oluşturulup yönetilir. Servislerin beklenen adresleri Redis için `localhost:6379`, Identity SQL Server için `localhost:1433`, Cargo SQL Server için `localhost:1441` ve Order SQL Server için `localhost:1440` şeklindedir. SQL Server container’larının `1433` portu host tarafında farklı portlara yayınlanır.
 
 Proje dizininde Dockerfile veya Compose manifesti bulunmadığından uygulama container’larını ya da bağımlılık container’larını başlatan bir `docker compose up` yapılandırması sağlanmamıştır. Container’ların Docker’da çalışır durumda olması tek başına veri tabanı şemalarının oluşturulduğunu garanti etmez; ilgili servislerin bağlantı ve migration ayarları da hazır olmalıdır. Catalog’un `localhost:27017` adresinde beklediği MongoDB, mevcut container listesinde yer almamaktadır ve ayrıca çalıştırılmalıdır.
 
@@ -125,7 +181,7 @@ IdentityServer, IdentityServer4 ve ASP.NET Core Identity üzerine kuruludur. `Co
 
 Catalog, Basket, Cargo, Discount ve Order projeleri appsettings dosyalarındaki `IdentityServerUrl` (`http://localhost:5001`) üzerinden JWT Bearer doğrulaması yapar ve authentication/authorization middleware’lerini etkinleştirir. Bazı controller’larda `[Authorize]` vardır; Basket tüm controller istekleri için giriş yapmış kullanıcı politikası uygular. Catalog kategori/ürün, Cargo, Discount ve Order CRUD controller’ları yetkilendirme gerektirir. Mevcut kaynakta Catalog ürün detayı ve görsel controller’larında `[Authorize]` yoktur. Kullanıcı kaydı `POST /api/Registers` üzerinden yapılır ve bu endpoint IdentityServer yerel API politikasıyla korunur.
 
-`MultiShop.WebUI` içinde bir frontend kimlik doğrulama istemcisi veya gateway uygulaması bulunmamaktadır. Grant ayarları ve sabit geliştirme sırları üretime hazır bir gizli bilgi yönetimi çözümü değildir. Gizli değerleri üretim yapılandırmalarına veya dokümantasyona kopyalamayın.
+`MultiShop.WebUI`, giriş yapan kullanıcılar için cookie tabanlı oturum yönetimi kullanır ve API çağrılarına JWT Bearer token ekleyen `ResourceOwnerPasswordTokenHandler` ile `ClientCredentialTokenHandler` delegating handler’larını yapılandırır. Kullanıcıya bağlı çağrılarda kullanıcı token’ı, katalog gibi çağrılarda client credentials token’ı kullanılır. İstemci ve servis adresleri WebUI ayarlarından okunur. Grant ayarları ve sabit geliştirme sırları üretime hazır bir gizli bilgi yönetimi çözümü değildir; gizli değerleri üretim yapılandırmalarına veya dokümantasyona kopyalamayın.
 
 ## 9. Projenin Kurulum ve Çalıştırma Adımları
 
@@ -223,6 +279,3 @@ Basket tüm isteklerde kimliği doğrulanmış kullanıcı ister ve kullanıcı 
 | `/api/Registers` | `POST`: kullanıcı kaydı oluşturur; IdentityServer local API scope/policy gerektirir |
 
 IdentityServer ayrıca etkileşimli kimlik doğrulama ve onay sayfaları sunar. Proje dizininde bunlar ayrı, sürümlenmiş bir REST API olarak tanımlanmamıştır. İstek alanları ve yanıt davranışları için ilgili controller/DTO dosyalarına veya her API’nin Development Swagger dokümantasyonuna bakın.
-
-
-
