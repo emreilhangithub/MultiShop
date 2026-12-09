@@ -53,6 +53,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Frontends", "Frontends", "{
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiShop.WebUI", "Frontends\MultiShop.WebUI\MultiShop.WebUI.csproj", "{8779B160-42A2-417B-9A25-3D8B6BA97026}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiShop.DtoLayer", "Frontends\MultiShop.DtoLayer\MultiShop.DtoLayer.csproj", "{1F75EE2A-D47F-4D96-8D25-50FD27C51B21}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -115,6 +117,10 @@ Global
 		{8779B160-42A2-417B-9A25-3D8B6BA97026}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8779B160-42A2-417B-9A25-3D8B6BA97026}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8779B160-42A2-417B-9A25-3D8B6BA97026}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1F75EE2A-D47F-4D96-8D25-50FD27C51B21}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1F75EE2A-D47F-4D96-8D25-50FD27C51B21}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1F75EE2A-D47F-4D96-8D25-50FD27C51B21}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1F75EE2A-D47F-4D96-8D25-50FD27C51B21}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -142,6 +148,7 @@ Global
 		{6ED3CE1D-B6EF-4B6D-93B6-1327F8047EF9} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{55F2AA1F-CDE1-4D33-8ADE-2C16ED7FB3C3} = {6ED3CE1D-B6EF-4B6D-93B6-1327F8047EF9}
 		{8779B160-42A2-417B-9A25-3D8B6BA97026} = {D427F54B-9FF2-494A-BBB6-54902B0CB04F}
+		{1F75EE2A-D47F-4D96-8D25-50FD27C51B21} = {D427F54B-9FF2-494A-BBB6-54902B0CB04F}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {A40187DC-A5A6-4541-9359-51F1D8C08337}
