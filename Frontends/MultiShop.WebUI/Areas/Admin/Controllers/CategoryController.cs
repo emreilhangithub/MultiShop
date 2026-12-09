@@ -39,7 +39,7 @@ namespace MultiShop.WebUI.Areas.Admin.Controllers
 
         [HttpGet]
         [Route("CreateCategory")]
-        public IActionResult CreateCategory()
+        public async Task<IActionResult> CreateCategory()
         {
             ViewBag.v1 = "Ana Sayfa";
             ViewBag.v2 = "Kategoriler";
