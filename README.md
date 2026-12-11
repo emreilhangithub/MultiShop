@@ -8,7 +8,7 @@ MultiShop, .NET 6 üzerinde çalışan mikroservis tabanlı bir e-ticaret projes
 
 ### Proje Görselleri 🖼️
 
-`MultiShop.WebUI` içinde ana sayfa, ürün listesi, ürün detayları, sepet ve iletişim ekranları bulunur. Ana sayfada görsel slider, kategoriler, öne çıkan ürünler ve kampanyalar gösterilir. Ürün listesinde fiyat, renk ve beden filtreleri ile sayfalama; ürün detayında ürün görselleri, özellikler ve yorumlar yer alır. Sepette ürün miktarları, kupon alanı ve sipariş özeti; iletişim sayfasında ise iletişim formu ve iletişim bilgileri bulunur. Bu ekranlardaki ortak bölümler (ör. menü, alt bilgi ve ürün kartları) View Component’ler ile tekrar kullanılabilir şekilde hazırlanmıştır.
+`MultiShop.WebUI` içinde ana sayfa, ürün listesi, ürün detayları, sepet ve iletişim ekranları bulunur. Ana sayfadaki slider, kategoriler, öne çıkan ürünler, markalar ve teklif alanları Catalog API’den alınan verilerle dinamik olarak gösterilir. Ürün listesi ve ürün detay ekranları da müşteri arayüzünde yer alır. Sayfalardaki menü, alt bilgi ve katalog alanları View Component’lerle oluşturulmuştur.
 
 ```text
 Müşteri arayüzü
@@ -30,6 +30,25 @@ Müşteri arayüzü
 | <img src="Frontends/MultiShop.WebUI/wwwroot/images/project/DefaultUI/ProductDetail.png" width="480" alt="Ürün detay sayfası"> | <img src="Frontends/MultiShop.WebUI/wwwroot/images/project/DefaultUI/ShoppingCart.png" width="480" alt="Alışveriş sepeti ve sipariş özeti"> |
 
 <p align="center"><strong>İletişim</strong><br><img src="Frontends/MultiShop.WebUI/wwwroot/images/project/DefaultUI/Contact.png" width="720" alt="İletişim formu ve harita"></p>
+
+</details>
+
+<details open>
+<summary>🛠️ Admin Paneli</summary>
+
+| **Kategoriler** | **Ürünler** |
+|---|---|
+| <img src="Frontends/MultiShop.WebUI/wwwroot/images/project/AdminUI/kategoriler.png" width="480" alt="Admin kategori yönetimi"> | <img src="Frontends/MultiShop.WebUI/wwwroot/images/project/AdminUI/urunler.png" width="480" alt="Admin ürün yönetimi"> |
+
+| **Markalar** | **Slider Görselleri** |
+|---|---|
+| <img src="Frontends/MultiShop.WebUI/wwwroot/images/project/AdminUI/markalar.png" width="480" alt="Admin marka yönetimi"> | <img src="Frontends/MultiShop.WebUI/wwwroot/images/project/AdminUI/slideronecikan.png" width="480" alt="Admin slider görsel yönetimi"> |
+
+| **Öne Çıkan Alanlar** | **Özel Teklifler** |
+|---|---|
+| <img src="Frontends/MultiShop.WebUI/wwwroot/images/project/AdminUI/onecikanlar.png" width="480" alt="Admin öne çıkan alan yönetimi"> | <img src="Frontends/MultiShop.WebUI/wwwroot/images/project/AdminUI/ozelteklifler.png" width="480" alt="Admin özel teklif yönetimi"> |
+
+<p align="center"><strong>İndirim Teklifleri</strong><br><img src="Frontends/MultiShop.WebUI/wwwroot/images/project/AdminUI/indirimteklifleri.png" width="720" alt="Admin indirim teklifi yönetimi"></p>
 
 </details>
 
@@ -55,7 +74,7 @@ Müşteri arayüzü
 - **Microsoft SQL Server (MSSQL)** — IdentityServer, Cargo, Discount ve Order servislerinin ilişkisel veri tabanı.
 - **Entity Framework Core** — IdentityServer, Cargo ve Order servislerinde SQL Server veri erişimi. Discount projesinde de EF Core context’i ve migration dosyaları bulunur.
 - **Dapper** — Discount servisinin kupon CRUD işlemlerinde SQL sorgularını MSSQL veri tabanında çalıştırır.
-- **MongoDB** — Catalog servisi, `MultiShopCatalogDb` veri tabanında kategorileri, ürünleri, ürün detaylarını ve ürün görsellerini ayrı koleksiyonlarda saklar.
+- **MongoDB** — Catalog servisi, `MultiShopCatalogDb` veri tabanında kategori, ürün, ürün detayı, ürün görseli, marka, özellik, slider ve teklif verilerini ayrı koleksiyonlarda saklar.
 - **Redis** — Basket servisi, kullanıcı sepetini `UserId` anahtarıyla JSON olarak saklar; sepeti okuma, güncelleme ve silme işlemlerinde Redis’i kullanır.
 
 ### Mesaj ve İşleme Kalıpları
@@ -106,7 +125,7 @@ Mikroservis API'leri (IdentityServer token'larını doğrular)
 ```text
 MultiShop.sln
 ├── Frontends/
-│   └── MultiShop.WebUI/                    # MVC müşteri arayüzü ve görünümler
+│   └── MultiShop.WebUI/                    # MVC müşteri arayüzü, Admin Area ve View Component'ler
 ├── IdentityServer/
 │   └── MultiShop.IdentityServer/           # IdentityServer4, Identity UI, kayıt API'si
 └── Services/
@@ -134,7 +153,7 @@ Her çalıştırılabilir projede kendi `Program.cs`, `appsettings*.json` ve `Pr
 |---|---|---|
 | `MultiShop.WebUI` | ASP.NET Core MVC tabanlı müşteri arayüzü; katalog, ürün detayları, sepet, ödeme, iletişim, kullanıcı ve admin ekranları. | Verileri ilgili mikroservis API’lerinden HTTP istemcileriyle alır. |
 | `MultiShop.IdentityServer` | Kullanıcı kimliği, giriş/onay arayüzü, token üretimi, istemci/API kaynak yapılandırması ve kullanıcı kayıt endpoint’i. | ASP.NET Core Identity ve SQL Server yapılandırması. |
-| `MultiShop.Catalog` | Kategoriler, ürünler, ürün detayları ve ürün görselleri. | MongoDB koleksiyonları. |
+| `MultiShop.Catalog` | Kategoriler, ürünler, ürün detayları/görselleri, markalar, özellikler, slider ve teklif verileri. | MongoDB koleksiyonları. |
 | `MultiShop.Basket` | Giriş yapmış kullanıcının sepetini okuma, kaydetme ve silme. | Redis. |
 | `MultiShop.Discount` | İndirim kuponları üzerinde CRUD işlemleri. | SQL Server bağlantı yapılandırması; servis `DapperContext` kullanır. |
 | `MultiShop.Order.WebApi` | Adresler, sipariş detayları ve siparişler; CQRS/MediatR işleyicileri Application projesindedir. | EF Core / SQL Server. |
@@ -144,7 +163,7 @@ Her çalıştırılabilir projede kendi `Program.cs`, `appsettings*.json` ve `Pr
 
 ### MongoDB 🍃
 
-Catalog servisleri `Services/Catalog/MultiShop.Catalog/appsettings.json` içindeki `DatabaseSettings` bölümünü kullanarak `MongoClient` oluşturur. Veri tabanı adı `MultiShopCatalogDb`, koleksiyon adları `Categories`, `Products`, `ProductDetails` ve `ProductImages` olarak yapılandırılmıştır. Yerel bağlantı adresi `mongodb://localhost:27017` şeklindedir.
+Catalog servisleri `Services/Catalog/MultiShop.Catalog/appsettings.json` içindeki `DatabaseSettings` bölümünü kullanarak `MongoClient` oluşturur. Veri tabanı adı `MultiShopCatalogDb`; koleksiyonlar `Categories`, `Products`, `ProductDetails`, `ProductImages`, `Brands`, `Features`, `FeatureSliders`, `OfferDiscounts` ve `SpecialOffers` olarak yapılandırılmıştır. Yerel bağlantı adresi `mongodb://localhost:27017` şeklindedir.
 
 ### Redis 🟥
 
@@ -179,15 +198,15 @@ Uygulamaların ve veri tabanı bağımlılıklarının Docker Compose ile başla
 
 IdentityServer, IdentityServer4 ve ASP.NET Core Identity üzerine kuruludur. `Config.cs`; Catalog, Discount, Order, Cargo, Basket ve IdentityServer yerel API’si için API kaynakları ve kapsamlar tanımlar. Ayrıca client credentials veya resource owner password grant türlerini kullanan visitor, manager ve admin istemcileri yapılandırır.
 
-Catalog, Basket, Cargo, Discount ve Order API’leri appsettings dosyalarındaki `IdentityServerUrl` (`http://localhost:5001`) üzerinden JWT Bearer doğrulaması yapar.
+Catalog, Basket, Cargo, Discount ve Order servislerinde IdentityServer adresi JWT Bearer doğrulaması için yapılandırılmıştır. Erişim gereksinimleri controller’lara göre değişir:
 
 - Catalog’un `Categories` ve `Products` controller’ları `[Authorize]` ile korunur. `ProductDetails` ve `ProductImages` controller’larında `[Authorize]` olmadığı için bu endpoint’ler mevcut yapılandırmada anonim erişime açıktır.
 - Basket, controller’lara global olarak uygulanan giriş yapmış kullanıcı politikası kullanır.
 - Cargo, Discount ve Order API controller’ları `[Authorize]` ile korunur.
 - `POST /api/Registers`, IdentityServer’ın `LocalApi.PolicyName` politikasıyla korunur.
+- Catalog’un kategori, ürün, marka, özellik, slider ve teklif endpoint’leri `[AllowAnonymous]` ile işaretlenmiştir. Ürün detay/görsel controller’larında `[Authorize]` yoktur; Catalog endpoint’leri mevcut yapılandırmada anonim erişime açıktır.
 
-
-WebUI, API çağrılarına JWT Bearer token ekleyen `ResourceOwnerPasswordTokenHandler` ile `ClientCredentialTokenHandler` delegating handler’larını kullanır. Kullanıcıya bağlı çağrılarda kullanıcı token’ı, katalog gibi çağrılarda client credentials token’ı gönderilir. İstemci ve servis adresleri WebUI ayarlarından okunur. Grant ayarları ve sabit geliştirme sırları üretime hazır bir gizli bilgi yönetimi çözümü değildir; gizli değerleri üretim yapılandırmalarına veya dokümantasyona kopyalamayın.
+`MultiShop.WebUI/Program.cs`, HTTP istemcilerini ve MVC’yi yapılandırır; WebUI için cookie/JWT kimlik doğrulaması ya da global authorization policy eklemez. Admin controller’larının bir kısmı `[AllowAnonymous]` kullanır, diğerlerinde `[Authorize]` tanımlı değildir. Bu nedenle admin ekranları WebUI katmanında giriş zorunluluğuyla korunmuyor. Catalog API endpoint’leri anonim erişime açık olduğu için müşteri ve admin arayüzü bu kaynaklardan doğrudan veri alabilir.
 
 ## 9. Projenin Kurulum ve Çalıştırma Adımları
 
@@ -235,11 +254,16 @@ Catalog, Discount, Order, Cargo ve Basket API’lerinde Swagger yalnızca Develo
 | Endpoint | İşlemler |
 |---|---|
 | `/api/Categories` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` |
-| `/api/Products` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` |
+| `/api/Products` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` ve `GET /ProductListWithCategory` |
 | `/api/ProductDetails` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` ve `GET /GetProductDetailByProductId/{id}` |
 | `/api/ProductImages` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` ve `GET /ProductImagesByProductId/{id}` |
+| `/api/Brands` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` |
+| `/api/Features` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` |
+| `/api/FeatureSliders` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` |
+| `/api/OfferDiscounts` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` |
+| `/api/SpecialOffers` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` |
 
-Kategori ve ürün controller’ları kimlik doğrulama gerektirir. Ürün detayı ve görsel controller’larında mevcut kaynakta `[Authorize]` tanımlanmamıştır.
+Catalog controller’larında erişim şu an anonimdir: bir kısmı `[AllowAnonymous]` ile işaretlenmiş, diğerlerinde `[Authorize]` tanımlanmamıştır.
 
 ### Discount — `https://localhost:7071`
 
