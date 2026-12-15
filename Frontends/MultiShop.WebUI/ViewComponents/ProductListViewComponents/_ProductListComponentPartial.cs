@@ -16,7 +16,6 @@ namespace MultiShop.WebUI.ViewComponents.DefaultViewComponents
 
         public async Task<IViewComponentResult> InvokeAsync(string id)
         {
-            id = "6b100f764a205316a864b1ea";
             var client = _httpClientFactory.CreateClient();
             var responseMessage = await client.GetAsync("https://localhost:7070/api/Products/ProductListWithCategoryByCategoryId?id=" + id);
 

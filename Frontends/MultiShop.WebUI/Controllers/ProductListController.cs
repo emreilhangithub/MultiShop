@@ -4,12 +4,13 @@ namespace MultiShop.WebUI.Controllers
 {
     public class ProductListController : Controller
     {
-        public IActionResult Index()
+        public IActionResult Index(string id)
         {
+            ViewBag.i = id;
             return View();
         }
 
-        public IActionResult ProductDetail(string id)
+        public IActionResult ProductDetail()
         {
             return View();
         }
