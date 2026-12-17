@@ -4,6 +4,7 @@ using MultiShop.DtoLayer.CatalogDtos.CategoryDtos;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System.Net.Http;
+using System.Net.Http.Headers;
 
 namespace MultiShop.WebUI.Controllers
 {
@@ -18,7 +19,7 @@ namespace MultiShop.WebUI.Controllers
         public async Task<IActionResult> Index()
         {
             #region Token Alma Ve Token Gösterme İşlemi
-            string token;
+            string token = "";
             using (var httClient = new HttpClient())
             {
                 var request = new HttpRequestMessage
@@ -47,6 +48,7 @@ namespace MultiShop.WebUI.Controllers
             #endregion
 
             var client = _httpClientFactory.CreateClient();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
             var responseMessage = await client.GetAsync("https://localhost:7070/api/Categories");
             if (responseMessage.IsSuccessStatusCode)
             {
