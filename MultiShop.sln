@@ -59,6 +59,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Comment", "Comment", "{8BC2
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiShop.Comment", "Services\Comment\MultiShop.Comment\MultiShop.Comment.csproj", "{757046AF-CF97-44A7-A0DE-870C34465DA6}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ApiGateway", "ApiGateway", "{11A9F37B-FC2D-4065-9168-810082EC6C7A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiShop.OcelotGateway", "ApiGateway\MultiShop.OcelotGateway\MultiShop.OcelotGateway.csproj", "{F0105FC6-0965-4835-A4EE-7D4D38B91E20}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -129,6 +133,10 @@ Global
 		{757046AF-CF97-44A7-A0DE-870C34465DA6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{757046AF-CF97-44A7-A0DE-870C34465DA6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{757046AF-CF97-44A7-A0DE-870C34465DA6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F0105FC6-0965-4835-A4EE-7D4D38B91E20}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F0105FC6-0965-4835-A4EE-7D4D38B91E20}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F0105FC6-0965-4835-A4EE-7D4D38B91E20}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F0105FC6-0965-4835-A4EE-7D4D38B91E20}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -159,6 +167,7 @@ Global
 		{1F75EE2A-D47F-4D96-8D25-50FD27C51B21} = {D427F54B-9FF2-494A-BBB6-54902B0CB04F}
 		{8BC2D9C0-E8F3-4413-95D9-1B4C8D84BA13} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{757046AF-CF97-44A7-A0DE-870C34465DA6} = {8BC2D9C0-E8F3-4413-95D9-1B4C8D84BA13}
+		{F0105FC6-0965-4835-A4EE-7D4D38B91E20} = {11A9F37B-FC2D-4065-9168-810082EC6C7A}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {A40187DC-A5A6-4541-9359-51F1D8C08337}
