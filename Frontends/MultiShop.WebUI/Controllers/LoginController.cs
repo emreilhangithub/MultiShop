@@ -44,7 +44,7 @@ namespace MultiShop.WebUI.Controllers
             signInDto.Username = "admin";
             signInDto.Password = "123456Aa*";
             await _identityService.SignIn(signInDto);
-            return RedirectToAction("Index", "Test");
+            return RedirectToAction("Index", "User");
         }
 
 
