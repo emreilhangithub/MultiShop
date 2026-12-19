@@ -54,7 +54,7 @@ namespace MultiShop.Comment.Controllers
             _context.SaveChanges();
             return Ok("Yorum başarıyla güncellendi");
         }
-        [HttpGet("CommentListByProductId")]
+        [HttpGet("CommentListByProductId/{id}")]
         public IActionResult CommentListByProductId(string id)
         {
             var value = _context.UserComments.Where(x => x.ProductId == id).ToList();
