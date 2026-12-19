@@ -20,6 +20,7 @@ namespace MultiShop.WebUI.Controllers
             ViewBag.directory2 = "Ürünler";
             ViewBag.directory3 = "Sepetim";
             var values = await _basketService.GetBasket();
+            ViewBag.total = values.TotalPrice;
             return View(values);
         }
         public async Task<IActionResult> AddBasketItem(string id)
