@@ -4,11 +4,11 @@ MultiShop, .NET 6 üzerinde çalışan mikroservis tabanlı bir e-ticaret projes
 
 ## 1. Proje Hakkında
 
-Çözüm, e-ticaret işlevlerini ayrı ASP.NET Core projelerine böler. Catalog verileri MongoDB’de; Basket sepet kayıtları Redis’te; IdentityServer, Order, Cargo, Discount ve Comment verileri SQL Server’da tutulur. `MultiShop.OcelotGateway`, API isteklerini yapılandırılmış servis rotalarına yönlendirir. WebUI’daki Catalog servis istemcileri Gateway’i kullanmaya başlamıştır; diğer doğrudan API çağrılarının Gateway’e taşınması aşamalı olarak sürmektedir.
+Çözüm, e-ticaret işlevlerini ayrı ASP.NET Core projelerine böler. Catalog verileri MongoDB’de; Basket sepet kayıtları Redis’te; IdentityServer, Order, Cargo, Discount ve Comment verileri SQL Server’da tutulur. `MultiShop.OcelotGateway`, API isteklerini yapılandırılmış servis rotalarına yönlendirir. WebUI’de Catalog, Basket, Comment ve Contact için Ocelot kullanan servis istemcileri vardır. Gateway’e taşıma aşamalı sürer; bazı eski ekran ve işlemler hâlâ doğrudan servis adreslerine çağrı yapar.
 
 ### Proje Görselleri 🖼️
 
-`MultiShop.WebUI` içinde ana sayfa, ürün listesi, ürün detayları, sepet ve iletişim ekranları bulunur. Ana sayfadaki slider, kategoriler, öne çıkan ürünler, markalar ve teklif alanları Catalog API’den alınan verilerle dinamik olarak gösterilir. Ürün listesi ve ürün detay ekranları da müşteri arayüzünde yer alır. Sayfalardaki menü, alt bilgi ve katalog alanları View Component’lerle oluşturulmuştur.
+`MultiShop.WebUI` içinde ana sayfa, ürün listesi, ürün detayları, sepet ve iletişim ekranları bulunur. Ana sayfa, ürün listesi ve detaylar Catalog API verileriyle dinamik oluşturulur; ürün görselleri ve ürün yorumları da servislerden alınır. Giriş yapan müşterinin sepeti Basket API üzerinden okunur, güncellenir ve Redis’te kullanıcı kimliğiyle saklanır. Kupon kodu Discount API’ye gönderilir; sepet özeti ürün toplamını ve mevcut arayüzdeki sabit %10 KDV hesabını gösterir. Kupon oranı henüz sepet toplamına uygulanmaz. Sayfalardaki menü, alt bilgi ve katalog alanları View Component’lerle oluşturulmuştur.
 
 ```text
 Müşteri arayüzü
@@ -61,7 +61,7 @@ Müşteri arayüzü
 
 ### Web Uygulamaları
 
-- **ASP.NET Core Web API** — Catalog, Basket, Discount, Order, Cargo ve Comment servisleri. Payment ve Images projeleri de çözümde yer alır; mevcut içerikleri temel şablon seviyesindedir.
+- **ASP.NET Core Web API** — Catalog, Basket, Discount, Order, Cargo ve Comment servisleri. Payment ve Images projeleri çözümde bulunur; mevcut içerikleri temel şablon seviyesindedir.
 - **ASP.NET Core MVC** — Müşteri arayüzü ve admin sayfaları.
 - **Ocelot API Gateway** — API isteklerini servis bazlı rotalara yönlendirir; rotalarda JWT ve kapsam doğrulaması yapılandırılmıştır.
 
@@ -110,8 +110,11 @@ Kimlik ve erişim sağlayıcısı
 
 Müşteri arayüzü
   └── Tarayıcı → MultiShop.WebUI (ASP.NET Core MVC)
-                   └── Catalog istemcileri → Ocelot Gateway (http://localhost:5000)
-                                               └── Yapılandırılmış servis rotaları
+                   ├── Typed servis istemcileri → Ocelot Gateway (http://localhost:5000)
+                   │                              ├── Catalog (Contact dahil), Basket
+                   │                              ├── Comment
+                   │                              └── Discount (çağrı kodunda doğrudan servis adresi kullanılıyor)
+                   └── Taşınma aşamasındaki bazı eski çağrılar → doğrudan API adresleri
 
 API Gateway
   └── MultiShop.OcelotGateway
@@ -133,7 +136,7 @@ API servisleri (servis ve route yapılandırmasına göre yetki denetimi)
   └── Comment  ── SQL Server / EF Core (Docker)
 ```
 
-Ocelot servisleri başlatmaz; API Gateway ve arka uç servisleri ayrı uygulamalar olarak çalıştırılır. Gateway’in taban adresi `http://localhost:5000`, IdentityServer adresi `http://localhost:5001` şeklindedir. Ocelot rotaları `ApiGateway/MultiShop.OcelotGateway/Ocelot.json` içinde tanımlanır. Gateway rotaları JWT Bearer doğrulaması ve servise göre izin verilen kapsamları kullanır.
+Ocelot servisleri başlatmaz; API Gateway ve arka uç servisleri ayrı uygulamalar olarak çalıştırılır. Gateway’in taban adresi `http://localhost:5000`, IdentityServer adresi `http://localhost:5001` şeklindedir. Ocelot rotaları `ApiGateway/MultiShop.OcelotGateway/Ocelot.json` içinde tanımlanır. Gateway rotaları JWT Bearer doğrulaması ve servise göre izin verilen kapsamları kullanır. WebUI’de Catalog (Contact endpoint’leri dahil), Basket ve Comment için Ocelot tabanlı servis istemcileri devrededir. Geçiş tamamlanmamıştır: bazı controller işlemleri doğrudan API adresi kullanır; Discount istemcisi Ocelot taban adresiyle kaydedilmiş olsa da çağrı kodu mutlak `localhost:7071` adresine gider.
 
 ## 4. Proje ve Klasör Yapısı
 
@@ -171,14 +174,14 @@ Her çalıştırılabilir projede kendi `Program.cs`, `appsettings*.json` ve `Pr
 
 | Proje | Görev | Başlıca veri alanları |
 |---|---|---|
-| `MultiShop.WebUI` | ASP.NET Core MVC tabanlı müşteri arayüzü; katalog, ürün detayları, sepet, ödeme, iletişim, kullanıcı ve admin ekranları. | Verileri ilgili mikroservis API’lerinden HTTP istemcileriyle alır. |
+| `MultiShop.WebUI` | ASP.NET Core MVC müşteri ve admin arayüzü; dinamik katalog, ürün detayları/görselleri, yorumlar, iletişim ve sepet akışı. | Catalog, Basket, Comment ve Contact servis istemcileri Ocelot rotalarını kullanır; tüm UI çağrıları henüz Gateway’e taşınmamıştır. |
 | `MultiShop.IdentityServer` | Kullanıcı kimliği, giriş/onay arayüzü, token üretimi, istemci/API kaynak yapılandırması ve kullanıcı kayıt endpoint’i. | ASP.NET Core Identity ve SQL Server yapılandırması. |
 | `MultiShop.Catalog` | Kategoriler, ürünler, ürün detayları/görselleri, markalar, özellikler, slider ve teklif verileri. | MongoDB koleksiyonları. |
-| `MultiShop.Basket` | Giriş yapmış kullanıcının sepetini okuma, kaydetme ve silme. | Redis. |
-| `MultiShop.Discount` | İndirim kuponları üzerinde CRUD işlemleri. | SQL Server bağlantı yapılandırması; servis `DapperContext` kullanır. |
+| `MultiShop.Basket` | Giriş yapmış kullanıcının sepetini kullanıcı kimliğine göre okuma ve kaydetme; UI ürün ekleme/çıkarma akışı. | Redis. |
+| `MultiShop.Discount` | Kupon CRUD işlemleri ve koda göre kupon bilgisi sorgulama. | SQL Server bağlantı yapılandırması; servis `DapperContext` kullanır. |
 | `MultiShop.Order.WebApi` | Adresler, sipariş detayları ve siparişler; CQRS/MediatR işleyicileri Application projesindedir. | EF Core / SQL Server. |
 | `MultiShop.Cargo.WebApi` | Kargo şirketleri, müşterileri, detayları ve operasyonları. | EF Core / SQL Server kullanan Cargo veri katmanı. |
-| `MultiShop.Comment` | Ürün yorumlarını listeleme, ekleme, güncelleme ve silme. | EF Core / SQL Server; `CommentDb` container’ı için yerel bağlantı `localhost:1442`. |
+| `MultiShop.Comment` | Ürün yorumlarını listeleme, ürüne göre sorgulama, ekleme, güncelleme ve silme. | EF Core / SQL Server; `CommentDb` container’ı için yerel bağlantı `localhost:1442`. |
 | `MultiShop.OcelotGateway` | Servis API isteklerini Ocelot rotalarına göre yönlendirir ve JWT/kapsam denetimi uygular. | Servis rotaları `Ocelot.json`, IdentityServer adresi `appsettings.json` içinde yapılandırılmıştır. |
 | `MultiShop.Payment`, `MultiShop.Images` | Çözümde bulunan temel ASP.NET Core projeleri. | Şu an iş alanına özgü endpoint veya servis işlemleri uygulanmış görünmüyor. |
 
@@ -225,12 +228,12 @@ IdentityServer, API kaynaklarını ve kapsamlarını `Config.cs` içinde tanıml
 
 WebUI’de token kullanımı iki şekilde yapılır:
 
-- `ClientCredentialTokenHandler`, `ClientCredentialTokenService` aracılığıyla ziyaretçi istemcisi adına client credentials token’ı alır, önbellekten kullanır ve API isteğine ekler. Bu token, kullanıcı oturumu olmadan katalog verisi çağırmak için kullanılır.
-- `ResourceOwnerPasswordTokenHandler`, giriş yapmış kullanıcının oturumundaki access token’ı `IUserService` istemcisinin isteklerine ekler; yanıt `401 Unauthorized` olursa refresh token ile yenilemeyi dener ve isteği tekrarlar. Kullanıcı token’ı oturum açma sırasında `IdentityService` tarafından alınır.
+- `ClientCredentialTokenHandler`, `ClientCredentialTokenService` aracılığıyla ziyaretçi istemcisi adına client credentials token’ı alır, önbellekten kullanır ve API isteğine ekler. Bu token kullanıcı oturumu olmadan kullanılır; handler Catalog, Comment ve Catalog içindeki Contact servis istemcilerine eklenmiştir.
+- `ResourceOwnerPasswordTokenHandler`, giriş yapmış kullanıcının oturumundaki access token’ı `IUserService`, Basket ve Discount istemcilerinin isteklerine ekler; yanıt `401 Unauthorized` olursa refresh token ile yenilemeyi dener ve isteği tekrarlar. Kullanıcı token’ı oturum açma sırasında `IdentityService` tarafından alınır.
 
-WebUI’de Catalog servis istemcileri Ocelot adresine (`http://localhost:5000/services/catalog/`) kayıtlıdır ve `ClientCredentialTokenHandler` kullanır. Gateway’e geçiş sürmektedir: bazı View Component’ler ve Admin controller’ları API’lere doğrudan `localhost` üzerinden istek gönderir. `Program.cs` içinde Comment, Discount, Images ve Payment servis yolları ayarlanmıştır; ancak bu servislerin tamamı için typed HTTP istemcileri henüz kaydedilmemiştir.
+WebUI’de typed servis istemcileri Catalog, Comment, Basket ve Discount için `Program.cs` içindeki Ocelot adresleriyle yapılandırılmıştır. Contact istemcisi Catalog rotasını kullanır. Gateway’e geçiş sürmektedir: müşteri yorum gönderimi ve bazı admin ürün detayı/görsel işlemleri doğrudan servis adreslerine gider. Discount istemcisi yapılandırmada Ocelot adresini alsa da `DiscountService` içindeki mutlak URL bu rotayı atlar. Images ve Payment için Ocelot rotaları vardır ancak WebUI typed istemcileri kaydedilmemiştir.
 
-API erişim kuralları servise göre değişir. Catalog controller’ları `[Authorize]`, Basket tüm controller’larda global giriş yapmış kullanıcı politikası, Cargo/Discount/Order controller’ları `[Authorize]` kullanır. Comment controller’ı `[AllowAnonymous]` ile işaretlidir. IdentityServer’daki `POST /api/Registers` local API policy gerektirir. WebUI admin controller’larının bir kısmında `[AllowAnonymous]` vardır; diğerlerinde `[Authorize]` tanımlı değildir. Bu nedenle admin ekranları WebUI katmanında giriş zorunluluğuyla korunmaz.
+API erişim kuralları servise göre değişir. Catalog, Comment, Cargo, Discount ve Order controller’ları `[Authorize]`; Basket tüm controller’larda global giriş yapmış kullanıcı politikası kullanır. Ocelot rotaları ayrıca tanımlı scope’u ister. IdentityServer’daki `POST /api/Registers` local API policy gerektirir. WebUI admin controller’larının bir kısmında `[AllowAnonymous]` vardır; diğerlerinde `[Authorize]` tanımlı değildir. Visitor istemcisine tam Catalog, Comment ve Discount kapsamları verilmiştir ve WebUI bu istemciyi servis çağrılarında kullanır. Bu nedenle Admin işlemleri şu an WebUI katmanında giriş zorunluluğuyla korunmaz; bu kimlik yapılandırması üretim kullanımı için uygun değildir.
 
 ## 9. Projenin Kurulum ve Çalıştırma Adımları
 
@@ -282,9 +285,10 @@ Catalog, Discount, Order, Cargo, Basket, Comment, Payment ve Images API projeler
 | Endpoint | İşlemler |
 |---|---|
 | `/api/Categories` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` |
-| `/api/Products` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` ve `GET /ProductListWithCategory` |
+| `/api/Products` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}`, `GET /ProductListWithCategory` ve `GET /ProductListWithCategoryByCategoryId/{id}` |
 | `/api/ProductDetails` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` ve `GET /GetProductDetailByProductId/{id}` |
 | `/api/ProductImages` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` ve `GET /ProductImagesByProductId/{id}` |
+| `/api/Contacts` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` |
 | `/api/Brands` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` |
 | `/api/Features` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` |
 | `/api/FeatureSliders` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` |
@@ -298,8 +302,9 @@ Catalog controller’ları `[Authorize]` ile işaretlenmiştir. Ocelot üzerinde
 | Endpoint | İşlemler |
 |---|---|
 | `/api/Discounts` | `GET`, `POST`, `PUT`, `DELETE`; ayrıca `GET /{id}` |
+| `/api/Discounts/GetCodeDetailByCodeAsync?code={code}` | `GET`: kupon koduna ait bilgileri getirir |
 
-Controller `[Authorize]` ile korunmaktadır.
+Controller `[Authorize]` ile korunmaktadır. WebUI kupon kodu sorgusunu çağırır; mevcut sepet toplamında kupon oranı henüz hesaba katılmaz. Sepet özetindeki KDV oranı UI kodunda sabit `%10` olarak hesaplanır.
 
 ### Order — `http://localhost:7072`
 
@@ -336,9 +341,9 @@ Basket tüm isteklerde kimliği doğrulanmış kullanıcı ister ve kullanıcı 
 |---|---|
 | `/api/Comments` | `GET`: yorumları listeler; `POST`: yorum ekler; `PUT`: yorumu günceller; `DELETE?id={id}`: yorum siler |
 | `/api/Comments/{id}` | `GET`: ID ile yorum getirir |
-| `/api/Comments/CommentListByProductId?id={productId}` | `GET`: ürüne ait yorumları listeler |
+| `/api/Comments/CommentListByProductId/{productId}` | `GET`: ürüne ait yorumları listeler |
 
-Comment API controller’ı `[AllowAnonymous]` ile işaretlidir. Ocelot tarafındaki `/services/comment/{everything}` rotası ise JWT ve `CommentFullPermission` kapsamı ister. Gateway üzerinden çağrıda token kapsamı da gereklidir.
+Comment API controller’ı `[Authorize]` ile korunur. Ocelot tarafındaki `/services/comment/{everything}` rotası da JWT ve `CommentFullPermission` kapsamı ister.
 
 ### Ocelot Gateway — `http://localhost:5000`
 
@@ -354,6 +359,8 @@ Comment API controller’ı `[AllowAnonymous]` ile işaretlidir. Ocelot tarafın
 | `/services/images/{everything}` | Images (`localhost:7077`) | `ImageFullPermission` |
 
 Rotadaki `{everything}` bölümü downstream API’nin `/api/...` yoluna aktarılır. Örneğin `GET http://localhost:5000/services/comment/api/Comments`, Comment API’sindeki `/api/Comments` endpoint’ine yönlendirilir. Payment ve Images rotaları yapılandırılmıştır; ilgili projelerde şu an iş alanına özgü API işlemleri bulunmamaktadır.
+
+WebUI sepet akışında giriş yapmış kullanıcının access token’ını kullanarak `GET` ve `POST /services/basket/api/Baskets` isteklerini gönderir. Sepet API’si kullanıcı kimliğini token claim’inden alır; silme endpoint’i `DELETE /services/basket/api/Baskets` şeklindedir.
 
 ### IdentityServer kullanıcı kaydı — `http://localhost:5001`
 
