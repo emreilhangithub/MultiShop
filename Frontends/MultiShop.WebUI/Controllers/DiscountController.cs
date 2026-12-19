@@ -13,12 +13,17 @@ namespace MultiShop.WebUI.Controllers
             _discountService = discountService;
             _basketService = basketService;
         }
+        [HttpGet]
+        public PartialViewResult ConfirmDiscountCoupon()
+        {
+            return PartialView();
+        }
+
         [HttpPost]
         public async Task<IActionResult> ConfirmDiscountCoupon(string code)
         {
-            code = "test";
             var values = await _discountService.GetDiscountCode(code);
-            return View(values);            
+            return View(values);
         }
     }
 }
