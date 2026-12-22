@@ -30,7 +30,7 @@ namespace MultiShop.WebUI.Controllers
             var totalNewPriceWithDiscount = totalPriceWithTax - (totalPriceWithTax / 100 * values);
             ViewBag.totalNewPriceWithDiscount = totalNewPriceWithDiscount;
 
-            return View();
+            return RedirectToAction("Index", "ShoppingCart", new { code = code, discountRate = values, totalNewPriceWithDiscount = totalNewPriceWithDiscount });
         }
     }
 }
