@@ -14,10 +14,17 @@ namespace MultiShop.Order.Application.Features.CQRS.Handlers.AddressHandlers
         public async Task Handle(UpdateAddressCommand command)
         {
             var values = await _repository.GetByIdAsync(command.AddressId);
-            values.Detail = command.Detail;
+            values.Detail1 = command.Detail1;
             values.District = command.District;
             values.City = command.City;
             values.UserId = command.UserId;
+            values.Description = command.Description;
+            values.Detail2 = command.Detail2;
+            values.Email = command.Email;
+            values.Name = command.Name;
+            values.Phone = command.Phone;
+            values.Surname = command.Surname;
+            values.ZipCode = command.ZipCode;
             await _repository.UpdateAsync(values);
         }
     }
