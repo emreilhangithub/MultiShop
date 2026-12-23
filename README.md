@@ -1,5 +1,9 @@
 # MultiShop Mikroservis Projesi 🛍️
 
+<p align="center">
+  <img src="Frontends/MultiShop.WebUI/wwwroot/images/linkedin/01-multishop-linkedin-kapak.png" width="100%" alt="MultiShop mikroservis tabanlı e-ticaret projesi kapak görseli">
+</p>
+
 MultiShop, .NET 6 üzerinde çalışan mikroservis tabanlı bir e-ticaret projesidir. ASP.NET Core MVC müşteri arayüzü, IdentityServer4 kimlik sunucusu ve Ocelot API Gateway’in yanında Catalog, Basket, Discount, Order, Cargo, Comment ve Message API’lerini içerir. Çözümde ayrıca SignalR tabanlı gerçek zamanlı yorum sayacı, RabbitMQ deneme API’si ve RapidAPI için başlangıç MVC projesi bulunur.
 
 ## 1. Proje Hakkında
