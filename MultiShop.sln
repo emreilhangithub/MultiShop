@@ -75,6 +75,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Message", "Message", "{B6B4
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiShop.Message", "Services\Message\MultiShop.Message\MultiShop.Message.csproj", "{92718FD2-058B-4103-BB96-2F9CCA3454E5}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SignalRRealTime", "SignalRRealTime", "{3421C672-E9C9-4744-8331-5AF62DB98343}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MultiShop.SignalRRealTimeApi", "Services\SignalRRealTime\MultiShop.SignalRRealTimeApi\MultiShop.SignalRRealTimeApi.csproj", "{1D79E99E-FEA0-4FF0-A619-C89D78977720}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -161,6 +165,10 @@ Global
 		{92718FD2-058B-4103-BB96-2F9CCA3454E5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{92718FD2-058B-4103-BB96-2F9CCA3454E5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{92718FD2-058B-4103-BB96-2F9CCA3454E5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1D79E99E-FEA0-4FF0-A619-C89D78977720}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1D79E99E-FEA0-4FF0-A619-C89D78977720}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1D79E99E-FEA0-4FF0-A619-C89D78977720}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1D79E99E-FEA0-4FF0-A619-C89D78977720}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -198,6 +206,8 @@ Global
 		{B5433467-A329-4A3D-A7F6-1125BCEFA0D3} = {2FF36DCB-52DC-4CBD-81F4-376326ADC5AF}
 		{B6B4CB51-D68D-41C2-AAEC-9648EF795EF6} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{92718FD2-058B-4103-BB96-2F9CCA3454E5} = {B6B4CB51-D68D-41C2-AAEC-9648EF795EF6}
+		{3421C672-E9C9-4744-8331-5AF62DB98343} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{1D79E99E-FEA0-4FF0-A619-C89D78977720} = {3421C672-E9C9-4744-8331-5AF62DB98343}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {A40187DC-A5A6-4541-9359-51F1D8C08337}
